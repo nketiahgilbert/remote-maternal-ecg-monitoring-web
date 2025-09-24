@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud ECG - Secure Login</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page-body"> <!-- Added class for specific styling -->
+    <div class="login-container">
+        <div class="login-header">
+            <img src="E:\Telemetry & Telemedicine - Copy\Images\website logo black.JPG" alt="ECG Cloud Logo" class="logo">
+            <h1>Cloud ECG Portal</h1>
+            <p>Secure Access for Healthcare Professionals</p>
+        </div>
+
+        <div class="login-form-area">
+            <h2>Log In</h2>
+            <form id="loginForm">
+                <div class="input-group">
+                    <i class="fas fa-user icon"></i>
+                    <input type="text" id="username" name="username" placeholder="Username" required>
+                </div>
+                <div class="input-group">
+                    <i class="fas fa-lock icon"></i>
+                    <input type="password" id="password" name="password" placeholder="Password" required>
+                </div>
+
+                <div class="form-options">
+                    <div class="remember-me">
+                        <input type="checkbox" id="rememberMe" name="rememberMe">
+                        <label for="rememberMe">Remember Me</label>
+                    </div>
+                    <a href="#" class="forgot-password" id="forgotPasswordLink">Forgot Password?</a>
+                </div>
+
+                <button type="submit" class="primary-button">Log In</button>
+
+                <p id="loginMessage" class="error-message"></p>
+            </form>
+
+            <div class="divider">
+                <span>OR</span>
+            </div>
+
+            <div class="social-login">
+                <button class="social-button google"><i class="fab fa-google"></i> Sign in with Google</button>
+                <button class="social-button microsoft"><i class="fab fa-microsoft"></i> Sign in with Microsoft</button>
+            </div>
+
+            <div class="biometric-options">
+                <button id="fingerprintLogin" class="secondary-button"><i class="fas fa-fingerprint"></i> Fingerprint ID</button>
+                <button id="faceLogin" class="secondary-button"><i class="fas fa-face-id"></i> Face ID</button>
+            </div>
+
+            <p class="signup-link">Don't have an account? <a href="#">Sign Up</a></p>
+        </div>
+    </div>
+
+    <!-- MFA Modal (Hidden by default) -->
+    <div id="mfaModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>Multi-Factor Authentication</h3>
+            <p>Please enter the code sent to your registered device.</p>
+            <div class="input-group">
+                <input type="text" id="mfaCode" placeholder="MFA Code" maxlength="6" required>
+            </div>
+            <button id="verifyMfaButton" class="primary-button">Verify Code</button>
+            <p id="mfaMessage" class="error-message"></p>
+        </div>
+    </div>
+
+    <!-- Biometric Modal (Hidden by default) -->
+    <div id="biometricModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3 id="biometricModalTitle">Biometric Scan</h3>
+            <p id="biometricModalText">Please place your finger on the sensor or look at the camera.</p>
+            <div class="biometric-scanner">
+                <div class="scanner-animation"></div>
+                <i id="biometricIcon" class="fas fa-fingerprint biometric-icon-large"></i>
+            </div>
+            <p id="biometricMessage" class="error-message"></p>
+            <button id="cancelBiometric" class="cancel-button">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Forgot Password Request Modal (Step 1) -->
+    <div id="forgotPasswordRequestModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>Forgot Password</h3>
+            <p>How would you like to reset your password?</p>
+            <div class="reset-option-group">
+                <label>
+                    <input type="radio" name="resetMethod" value="email" checked> Send link via Email
+                </label>
+                <label>
+                    <input type="radio" name="resetMethod" value="sms"> Send code via SMS
+                </label>
+            </div>
+
+            <div class="input-group" id="forgotUsernameGroup">
+                <i class="fas fa-user icon"></i>
+                <input type="text" id="forgotUsername" placeholder="Enter your username" required>
+            </div>
+            <div class="input-group hidden" id="forgotPhoneGroup">
+                <i class="fas fa-phone icon"></i>
+                <input type="tel" id="forgotPhone" placeholder="Enter your registered phone (e.g., 0550978866)" pattern="[0-9]{10}" title="Phone number must be 10 digits" required>
+            </div>
+
+            <button id="sendResetLinkButton" class="primary-button">Proceed</button>
+            <p class="error-message" id="forgotPasswordMessage"></p>
+            <button id="cancelForgotPasswordRequest" class="cancel-button">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Reset Password Form (Step 2 - for both email link and SMS code) -->
+    <div id="resetPasswordModal" class="modal-overlay hidden">
+        <div class="modal-content">
+            <h3>Reset Your Password</h3>
+            <p id="resetModalInstruction">Enter the reset code and your new password.</p>
+            <div class="input-group" id="resetCodeGroup">
+                <i class="fas fa-key icon"></i>
+                <input type="text" id="resetCode" placeholder="Enter 6-digit code" maxlength="6" required>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock icon"></i>
+                <input type="password" id="newPasswordReset" placeholder="New Password" required>
+            </div>
+            <div class="input-group">
+                <i class="fas fa-lock icon"></i>
+                <input type="password" id="confirmNewPasswordReset" placeholder="Confirm New Password" required>
+            </div>
+            <button id="submitResetPasswordButton" class="primary-button">Reset Password</button>
+            <p class="error-message" id="resetPasswordMessage"></p>
+            <button id="cancelResetPassword" class="cancel-button">Cancel</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ECG Analysis - Fetal Health Monitoring</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="main-layout">
+        <div class="sidebar">
+            <div class="sidebar-header">
+                <img src="https://via.placeholder.com/40x40/007bff/ffffff?text=E" alt="Logo" class="sidebar-logo">
+                <span class="sidebar-title">Cloud ECG</span>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="admin.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="dashboard.html"><i class="fas fa-heartbeat"></i> Recordings</a></li>
+                    <li><a href="analyze.html" class="active"><i class="fas fa-chart-line"></i> Analyze ECG</a></li>
+                    <li><a href="add-recording.html"><i class="fas fa-plus-circle"></i> Add Recording</a></li>
+                    <li><a href="contact.html"><i class="fas fa-comments"></i> Contact Hub</a></li>
+                    <li><a href="#" id="logoutButton"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+
+        <div class="content-area">
+            <div class="page-header">
+                <h2>ECG Data Analysis</h2>
+            </div>
+            <div class="page-content-wrapper">
+                <div class="section-card analysis-controls">
+                    <h3>Select Recording</h3>
+                    <div class="form-group">
+                        <label for="patientSelect">Select Patient:</label>
+                        <select id="patientSelect">
+                            <!-- Options will be populated by JavaScript -->
+                        </select>
+                    </div>
+                    <button id="loadECGData" class="primary-button">Load ECG Data</button>
+                </div>
+
+                <div class="section-card ecg-display">
+                    <h3>Maternal ECG & Heart Rate</h3>
+                    <!-- Wrapper for horizontal scrolling -->
+                    <div class="chart-container-wrapper">
+                        <div class="chart-container">
+                            <canvas id="maternalEcgChart"></canvas>
+                        </div>
+                    </div>
+                    <p><strong>Maternal Heart Rate:</strong> <span id="maternalHR">--</span> BPM</p>
+
+                    <h3>Fetal ECG & Heart Rate</h3>
+                    <!-- Wrapper for horizontal scrolling -->
+                    <div class="chart-container-wrapper">
+                        <div class="chart-container">
+                            <canvas id="fetalEcgChart"></canvas>
+                        </div>
+                    </div>
+                    <p><strong>Fetal Heart Rate:</strong> <span id="fetalHR">--</span> BPM</p>
+                </div>
+
+                <div class="section-card interpretation">
+                    <h3>Interpretation</h3>
+                    <p id="interpretationText">Select a patient and load data to see the ECG interpretation.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
